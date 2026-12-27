@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 // layouts
 import AuthLayout from "./layout/AuthLayout";
 import GuestLayout from "./layout/GuestLayout";
@@ -23,6 +23,10 @@ const App = () => {
         <Route path="/builder/:id" element={<BuilderPage />} />
         <Route path="/preview/:id" element={<PreviewPage />} />
       </Route>
+
+
+      {/* catch all */}
+       <Route path="*" element={<Navigate to="/" replace/>} />
     </Routes>
   );
 };
